@@ -1,0 +1,206 @@
+/* ============================================
+   CREDIBANCO — Paleta de colores oficial
+   ============================================
+   --color-green-dark : #1D3B32  (verde oscuro principal)
+   --color-yellow     : #FDD24F  (amarillo/dorado)
+   --color-teal       : #2BA8A4  (verde agua / links)
+   --color-white      : #FFFFFF
+   --color-gray-light : #F5F5F5
+   --color-text       : #2C2C2C
+   ============================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-green-dark: #1D3B32;
+  --color-yellow:     #FDD24F;
+  --color-teal:       #2BA8A4;
+  --color-white:      #FFFFFF;
+  --color-gray-light: #F5F5F5;
+  --color-text:       #2C2C2C;
+  --font-family:      'Segoe UI', Arial, sans-serif;
+  --transition:       0.25s ease;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Utility ---------- */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+              transform var(--transition), box-shadow var(--transition);
+}
+
+.btn--yellow {
+  border-radius: 0;
+  padding: 12px 34px;
+  background-color: var(--color-yellow);
+  color: var(--color-text);
+  border-color: var(--color-yellow);
+}
+
+.btn--yellow:hover {
+  background-color: #F2BF1F;
+  border-color: #F2BF1F;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(253, 210, 79, 0.45);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-green-dark);
+  border-color: var(--color-green-dark);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-green-dark);
+  color: var(--color-white);
+}
+
+.btn--dark {
+  background-color: var(--color-green-dark);
+  color: var(--color-white);
+  border-color: var(--color-green-dark);
+}
+
+.btn--dark:hover {
+  background-color: #005a40;
+  border-color: #005a40;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  padding: 72px 0;
+  background-color: var(--color-white);
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* Imagen */
+.hero__image {
+  flex: 1 1 420px;
+  max-width: 580px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 61, 43, 0.12);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.hero__image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 61, 43, 0.18);
+}
+
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Texto */
+.hero__content {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.hero__title {
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero__description {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 32px;
+  max-width: 380px;
+}
+
+.link--teal {
+  color: var(--color-teal);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.link--teal:hover {
+  color: #1F8A86;
+  text-decoration: underline;
+}
+
+/* ---------- Animación de entrada ---------- */
+.hero__image,
+.hero__content {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.hero__content {
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .hero__inner {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .hero__image {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .hero__content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero__title {
+    font-size: 1.8rem;
+  }
+
+}
